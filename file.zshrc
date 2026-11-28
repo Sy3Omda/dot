@@ -169,13 +169,13 @@ alias fzf-preview="fzf --preview 'bat --color=always --style=numbers --line-rang
 export FZF_DEFAULT_COMMAND='fd --type f --hidden -E .git -E .cache'
 export FZF_DEFAULT_OPTS="--height=40% --layout=reverse --border top \
   --color=bg+:#343d46,gutter:-1,pointer:#ff3c3c,info:#0dbc79,hl:#0dbc79,hl+:#23d18b \
-  --walker-skip .git,node_modules,target,.Trash,Containers"
+  .git,node_modules,target,.Trash,Containers"
 
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_CTRL_T_OPTS="--walker-skip .git,node_modules,target --preview 'bat -n --color=always {}' --bind 'ctrl-/:change-preview-window(down|hidden|)'"
+export FZF_CTRL_T_OPTS=".git,node_modules,target --preview 'bat -n --color=always {}' --bind 'ctrl-/:change-preview-window(down|hidden|)'"
 
 export FZF_ALT_C_COMMAND='fd . --type d --hidden -E .git -E .cache'
-export FZF_ALT_C_OPTS="--walker-skip .git,node_modules,target --preview 'tree -C {} | head -50' --border sharp --layout reverse --prompt '∷ ' --pointer ▶ --marker ⇒"
+export FZF_ALT_C_OPTS=".git,node_modules,target --preview 'tree -C {} | head -50' --border sharp --layout reverse --prompt '∷ ' --pointer ▶ --marker ⇒"
 
 export FZF_TMUX_OPTS="-d 40%"
 
