@@ -32,7 +32,14 @@ require_file "$TMUX_LOCAL_SOURCE"
 require_file "$BANNER_SOURCE"
 
 sudo apt-get update
-sudo apt-get install -y zsh git curl tmux fonts-powerline bat fzf fd-find tree net-tools
+sudo apt-get install -y zsh git curl tmux fonts-powerline bat fd-find tree net-tools
+
+# Install latest fzf (APT version may be outdated)
+if [[ ! -d "$HOME/.fzf/.git" ]]; then
+  git clone --depth 1 https://github.com/junegunn/fzf.git "$HOME/.fzf"
+fi
+
+sudo "$HOME/.fzf/install" --bin
 
 # eza is available in current Ubuntu/Debian repositories. Do not fail on older
 # releases where it is not packaged.
