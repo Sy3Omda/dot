@@ -178,8 +178,6 @@ export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -50' --border sharp --layout
 
 export FZF_TMUX_OPTS="-d 40%"
 
-source <(fzf --zsh)
-
 # Pipe fzf output to nvim
 fzfvim() {
     fzf --preview 'bat --color=always --line-range :50 {}' | xargs -o -I@ nvim @
